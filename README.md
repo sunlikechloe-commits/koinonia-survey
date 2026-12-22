@@ -24,3 +24,4 @@ https://app.netlify.com/drop 에 `koinonia-moonjinpyo` 폴더를 드래그 → U
 - 이름/닉네임은 서버로 전송·저장되지 않고, 유형별 건수만 공개됩니다.
 - 한 휴대폰에서 두 번째 제출 시 확인창이 뜹니다(공용 태블릿은 '확인'으로 계속 가능).
 - 행사 후 `drop table public.submissions;` 로 삭제하세요.
+- 팀당 최대 8명(총 40명), 가장 적은 팀과의 차이는 최대 2명. 테스트 등록도 자리를 차지하므로 행사 직전에 `truncate public.submissions;` 실행.
