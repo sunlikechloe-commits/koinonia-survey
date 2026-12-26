@@ -9,19 +9,19 @@ create table if not exists public.submissions (
 alter table public.submissions enable row level security;
 revoke all on public.submissions from anon, authenticated;  -- 테이블 직접 접근 차단
 
--- 팀당 최대 8명, 가장 적은 팀과의 차이는 최대 2명. 등록되면 true, 마감이면 false.
+-- 팀(A~D)당 최대 8명, 팀 간 차이는 최대 1명 (참여 20명 이상이면 팀당 최소 5명). 등록되면 true, 마감이면 false.
 drop function if exists public.submit_result(text);
 create function public.submit_result(t text) returns boolean
 language plpgsql security definer set search_path = public as $$
 declare mine int; lowest int;
 begin
-  if t is null or t not in ('A','B','C','D','E') then raise exception 'invalid type'; end if;
+  if t is null or t not in ('A','B','C','D') then raise exception 'invalid type'; end if;
   perform pg_advisory_xact_lock(hashtext('koinonia_submit'));  -- 동시 제출을 한 줄로 세움
   select min(c.n) into lowest from (
-    select count(x.id) as n from unnest(array['A','B','C','D','E']) as k
+    select count(x.id) as n from unnest(array['A','B','C','D']) as k
     left join public.submissions x on x.type = k group by k) c;
   select count(*) into mine from public.submissions s where s.type = t;
-  if mine >= 8 or mine - lowest >= 2 then return false; end if;
+  if mine >= 8 or mine - lowest >= 1 then return false; end if;
   insert into public.submissions(type) values (t);
   return true;
 end $$;
