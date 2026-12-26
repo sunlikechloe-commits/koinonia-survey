@@ -25,3 +25,4 @@ https://app.netlify.com/drop 에 `koinonia-moonjinpyo` 폴더를 드래그 → U
 - 한 휴대폰에서 두 번째 제출 시 확인창이 뜹니다(공용 태블릿은 '확인'으로 계속 가능).
 - 행사 후 `drop table public.submissions;` 로 삭제하세요.
 - 팀은 A~D 4개, 질문 12개. 팀당 최대 8명(총 32명), 팀 간 차이 최대 1명 → 20명 이상 참여하면 모든 팀이 5명 이상. 테스트 등록도 자리를 차지하므로 행사 직전에 `truncate public.submissions;` 실행.
+- 문항은 둘 중 하나 고르기 12개. 팀마다 6번씩 나오며, 고른 쪽 팀에 1점.
